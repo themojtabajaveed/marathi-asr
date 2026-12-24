@@ -1,0 +1,23 @@
+[
+ {
+  "clip_sec": 5,
+  "wall_sec": 7.75,
+  "rtf": 1.55,
+  "chars": 211,
+  "peak_rss_mb": 748.1
+ },
+ {
+  "clip_sec": 30,
+  "wall_sec": 7.55,
+  "rtf": 0.252,
+  "chars": 167,
+  "peak_rss_mb": 810.1
+ },
+ {
+  "clip_sec": 120,
+  "wall_sec": 25.7,
+  "rtf": 0.214,
+  "chars": 590,
+  "peak_rss_mb": 810.1
+ }
+]

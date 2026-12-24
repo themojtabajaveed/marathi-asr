@@ -1,0 +1,13 @@
+{
+ "seed": 20261223,
+ "n_per_tier": 200,
+ "n_utterances": 600,
+ "tiers": {
+  "read": 200,
+  "spontaneous": 200,
+  "telephone": 200
+ },
+ "speakers": 311,
+ "manifest_sha256": "f9d728e63b25545e4b30202c402667530fc7796695a4837fbaf0e8db7de7e013",
+ "created_utc": "2026-12-23"
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "accepted_share": 0.1,
+  "n": 20,
+  "wer_on_accepted": 0.997,
+  "threshold_logprob": -0.184,
+  "escalated_audio_share": 0.918,
+  "escalated_hours_per_1000h": 918.4
+ },
+ {
+  "accepted_share": 0.2,
+  "n": 40,
+  "wer_on_accepted": 1.083,
+  "threshold_logprob": -0.296,
+  "escalated_audio_share": 0.828,
+  "escalated_hours_per_1000h": 828.0
+ },
+ {
+  "accepted_share": 0.3,
+  "n": 60,
+  "wer_on_accepted": 1.088,
+  "threshold_logprob": -0.368,
+  "escalated_audio_share": 0.72,
+  "escalated_hours_per_1000h": 719.7
+ },
+ {
+  "accepted_share": 0.4,
+  "n": 80,
+  "wer_on_accepted": 1.082,
+  "threshold_logprob": -0.424,
+  "escalated_audio_share": 0.62,
+  "escalated_hours_per_1000h": 619.9
+ },
+ {
+  "accepted_share": 0.5,
+  "n": 100,
+  "wer_on_accepted": 1.085,
+  "threshold_logprob": -0.461,
+  "escalated_audio_share": 0.51,
+  "escalated_hours_per_1000h": 510.0
+ },
+ {
+  "accepted_share": 0.6,
+  "n": 120,
+  "wer_on_accepted": 1.067,
+  "threshold_logprob": -0.489,
+  "escalated_audio_share": 0.392,
+  "escalated_hours_per_1000h": 392.5
+ },
+ {
+  "accepted_share": 0.7,
+  "n": 140,
+  "wer_on_accepted": 1.058,
+  "threshold_logprob": -0.525,
+  "escalated_audio_share": 0.29,
+  "escalated_hours_per_1000h": 289.7
+ },
+ {
+  "accepted_share": 0.8,
+  "n": 160,
+  "wer_on_accepted": 1.061,
+  "threshold_logprob": -0.551,
+  "escalated_audio_share": 0.186,
+  "escalated_hours_per_1000h": 186.4
+ },
+ {
+  "accepted_share": 0.9,
+  "n": 180,
+  "wer_on_accepted": 1.055,
+  "threshold_logprob": -0.608,
+  "escalated_audio_share": 0.094,
+  "escalated_hours_per_1000h": 94.2
+ },
+ {
+  "accepted_share": 1.0,
+  "n": 200,
+  "wer_on_accepted": 1.056,
+  "threshold_logprob": -1.032,
+  "escalated_audio_share": 0.0,
+  "escalated_hours_per_1000h": 0.0
+ }
+]
