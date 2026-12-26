@@ -126,3 +126,9 @@ Not built yet: the comparison against IndicWhisper and IndicConformer, the Marat
 analysis, and a fine-tune at the full corpus size. The escalation curve is measured but flat
 on the baseline, which is expected: a model that is wrong nearly everywhere has no confident
 subset that is right. See `eval/RESULTS.md`.
+
+## Licence
+
+MIT. See `LICENSE`. The audio is not in this repository. The frozen manifests reference
+utterances from IndicVoices (AI4Bharat, CC BY 4.0) through a third-party mirror, and the
+Marathi transcriptions in `eval/errors_top100.csv` are short excerpts from that corpus.
