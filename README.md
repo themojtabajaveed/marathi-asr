@@ -46,6 +46,8 @@ not against this.
   telephone audio with packet loss, handsets and background noise.
 - The audio is a third-party mirror of IndicVoices, pinned at one revision
   (`d8298736399a168b6e2eea06087a22f5242aad5a`), not the gated upstream release.
+- The numbers below cannot be checked from this repository: the predictions, notebook,
+  adapter and run log behind them are not committed. See Limits.
 
 Nothing below is a claim about the state of the art. It is a measured delta on the frozen
 600 utterance set, and it answers one question: does fine-tuning lift this baseline at all,
@@ -65,7 +67,7 @@ and does a read-only fine-tune hurt spontaneous speech compared with a mixed-tie
 Baseline for comparison, Whisper-small int8 on one CPU core: read 0.973, spontaneous 1.056,
 telephone 1.046.
 
-Two findings.
+Two findings, both resting on the reported numbers above.
 
 1. **Both arms beat the baseline on every tier.** The mixed arm roughly halves WER on all
    three, from 0.973 to 0.419 on read and from 1.046 to 0.549 on telephone. A LoRA adapter on
@@ -90,12 +92,14 @@ the part that shows the work rather than the result.
    DataParallel and the first training step died in `torch/nn/parallel/scatter_gather.py`
    with CUDA out of memory, 13.73 GiB already allocated on GPU 0. Pinning
    `CUDA_VISIBLE_DEVICES=0` and halving the batch to 4 with gradient accumulation 2 keeps the
-   effective batch at 8 and fits comfortably.
+   effective batch at 8 and fits comfortably. The committed `train_lora.py` still defaults to
+   `--batch 8`, so this setting is not in the code here.
 3. **The eval decode patch.** faster-whisper's `decode_audio` calls
    `av.open(..., metadata_errors="ignore")`, which this image's compiled PyAV does not
-   accept, and upgrading PyAV does not help. `eval/run_baseline.py` now decodes the wav with
-   soundfile into a float32 array at 16 kHz and hands `transcribe` the array, which skips
-   that code path. It raises rather than guesses if a file is not 16 kHz.
+   accept, and upgrading PyAV does not help. The fix was to decode the wav with soundfile
+   into a float32 array at 16 kHz and hand `transcribe` the array, which skips that code
+   path. That patch is not in the committed `eval/run_baseline.py`, which still passes
+   `transcribe` the file path.
 
 Run detail: whisper-small, LoRA r=16, one epoch, fp16, one Tesla T4, 7,122 training
 utterances from 886 speakers for the mixed arm and 692 from 394 for the read-only arm. The
@@ -121,11 +125,22 @@ Face, IndicConformer ships as a NeMo checkpoint or a 600M ONNX bundle, and Whisp
 already runs out of memory here (1.87 GB resident on a 2 GB box). It needs a token and a GPU,
 or a bigger machine. `eval/RESULTS.md` has the measurements.
 Built as a pipeline proof: the LoRA fine-tune, both ablation arms, and the merged int8
-ct2 artefacts. See the section above for its limits.
+ct2 artefacts, none of which are committed here. See the section above and Limits below.
 Not built yet: the comparison against IndicWhisper and IndicConformer, the Marathi error
 analysis, and a fine-tune at the full corpus size. The escalation curve is measured but flat
 on the baseline, which is expected: a model that is wrong nearly everywhere has no confident
 subset that is right. See `eval/RESULTS.md`.
+
+## Limits
+
+- The fine-tune results are reported, not reproducible. No prediction file, notebook, adapter
+  or run log for either arm is committed. Verifying them needs both arms' prediction files and
+  the adapter's hash committed, then a rescore with the unchanged `eval/wer.py`.
+- Only the Whisper-small baseline can be rescored from what is committed, from
+  `eval/preds/small.jsonl` and the frozen manifest.
+- Two of the fixes above describe code that is not in this repository: `eval/run_baseline.py`
+  has no soundfile decode patch, and `train_lora.py` defaults to batch 8, not 4.
+  `MODEL_CARD.md` also still says the model is not trained.
 
 ## Licence
 
