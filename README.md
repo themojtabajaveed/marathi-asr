@@ -55,14 +55,20 @@ and does a read-only fine-tune hurt spontaneous speech compared with a mixed-tie
 
 | Arm | Tier | n | WER | 95% CI | CER |
 |---|---|---|---|---|---|
-| LoRA, mixed tier | read | 200 | 0.419 | 0.386 - 0.448 | 0.136 |
-| LoRA, mixed tier | spontaneous | 200 | 0.461 | 0.434 - 0.495 | 0.182 |
-| LoRA, mixed tier | telephone | 200 | 0.549 | 0.519 - 0.573 | 0.271 |
-| LoRA, mixed tier | all | 600 | 0.474 | - | 0.192 |
-| LoRA, read only | read | 200 | 0.619 | - | 0.216 |
-| LoRA, read only | spontaneous | 200 | 0.814 | - | 0.348 |
-| LoRA, read only | telephone | 200 | 0.893 | - | 0.463 |
-| LoRA, read only | all | 600 | 0.775 | - | 0.337 |
+| LoRA, mixed tier | read | 200 | 0.417 | 0.387 - 0.449 | 0.136 |
+| LoRA, mixed tier | spontaneous | 200 | 0.474 | 0.448 - 0.504 | 0.190 |
+| LoRA, mixed tier | telephone | 200 | 0.550 | 0.517 - 0.582 | 0.269 |
+| LoRA, mixed tier | all | 600 | 0.479 | - | 0.194 |
+| LoRA, read only | read | 200 | 0.612 | 0.578 - 0.647 | 0.213 |
+| LoRA, read only | spontaneous | 200 | 0.823 | 0.803 - 0.844 | 0.362 |
+| LoRA, read only | telephone | 200 | 0.895 | 0.878 - 0.910 | 0.466 |
+| LoRA, read only | all | 600 | 0.777 | - | 0.342 |
+
+These figures are rescored from the committed prediction files (finetune/preds/mixed.jsonl and
+finetune/preds/readonly.jsonl) with eval/rescore.py, and the run behind them is Kaggle notebook
+version 8, run id 387316557, recorded in finetune/MANIFEST.json. An earlier draft carried 0.461
+for mixed spontaneous and 0.814 for read-only spontaneous from a run whose prediction files are
+no longer on Kaggle; no surviving version rescores to those values.
 
 Baseline for comparison, Whisper-small int8 on one CPU core: read 0.973, spontaneous 1.056,
 telephone 1.046.
@@ -70,10 +76,10 @@ telephone 1.046.
 Two findings, both resting on the reported numbers above.
 
 1. **Both arms beat the baseline on every tier.** The mixed arm roughly halves WER on all
-   three, from 0.973 to 0.419 on read and from 1.046 to 0.549 on telephone. A LoRA adapter on
+   three, from 0.973 to 0.417 on read and from 1.046 to 0.550 on telephone. A LoRA adapter on
    whisper-small with one epoch on 13 hours is enough to move this floor.
-2. **The mixed arm beats the read-only arm on every tier, including read itself** (0.419
-   against 0.619). The common claim is that fine-tuning on read speech degrades spontaneous
+2. **The mixed arm beats the read-only arm on every tier, including read itself** (0.417
+   against 0.612). The common claim is that fine-tuning on read speech degrades spontaneous
    speech. On this data the read-only arm is worse everywhere, so the ablation does not
    reproduce that claim. One epoch on 692 utterances is a small training signal, which is the
    most likely explanation, and it is a reason to run this again at the full corpus size
@@ -135,10 +141,11 @@ subset that is right. See `eval/RESULTS.md`.
 
 ## Limits
 
-- The fine-tune results are reported, not reproducible yet. The rescoring harness is committed
-  (`eval/rescore.py`, verified against the baseline), and `finetune/README.md` states exactly
-  which artefacts are missing: both arms' prediction files, both notebooks, the adapter hashes
-  and the run log. When they land, two commands reproduce the table and nothing else changes.
+- The fine-tune results are reproducible from what is committed. `eval/rescore.py` scores
+  both prediction files against the frozen test set, and `finetune/MANIFEST.json` records the
+  run behind them: Kaggle notebook version 8, run id 387316557, with a sha256 for every file
+  pulled. What is still absent is the two notebooks and the adapter weights, so the table can
+  be re-scored but the training cannot be rebuilt from this repository alone.
 - Only the Whisper-small baseline can be rescored from what is committed, from
   `eval/preds/small.jsonl` and the frozen manifest.
 - Two of the fixes above describe code that is not in this repository: `eval/run_baseline.py`

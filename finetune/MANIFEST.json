@@ -1,0 +1,127 @@
+{
+ "source": {
+  "site": "kaggle.com",
+  "notebook": "themojtabajaveed/marathi-asr-lora-pipeline-proof",
+  "url": "https://www.kaggle.com/code/themojtabajaveed/marathi-asr-lora-pipeline-proof",
+  "version": "8 of 8",
+  "visibility": "private",
+  "run_id": 387316557,
+  "runtime_seconds": 10342,
+  "runtime_display": "2h 52m 22s",
+  "accelerator": "GPU T4 x2",
+  "pulled": "2026-12-29 IST"
+ },
+ "files": [
+  {
+   "file": "ct2-mixed-mixed.jsonl",
+   "bytes": 420271,
+   "sha256": "6d90dd49158ca62c6e06dd531d1c4c0bdbe3b457a0f59027600bf7eec279421b",
+   "what": "kaggle output: ct2-mixed-mixed.jsonl - mixed-arm predictions for all 600 frozen utterances"
+  },
+  {
+   "file": "ct2-readonly-readonly.jsonl",
+   "bytes": 399311,
+   "sha256": "60868276b02b3eb4fa128dcad40be7534843f328fdadaa1eae1757001efd8848",
+   "what": "kaggle output: ct2-readonly-readonly.jsonl - read-only-arm predictions for all 600"
+  },
+  {
+   "file": "results.json",
+   "bytes": 941,
+   "sha256": "5ebe2046630cc9aa460f4910247fcdce382ad34892d481554373ad100a2f4074",
+   "what": "kaggle output: results.json - per-tier WER/CER for both arms, as computed in the notebook"
+  },
+  {
+   "file": "adapter-mixed_adapter_config.json",
+   "bytes": 1221,
+   "sha256": "ce587aab64053111df792f06919d0247278ff25aec39a89719be6f851588f84c",
+   "what": "kaggle output: adapter-mixed/adapter_config.json"
+  },
+  {
+   "file": "adapter-mixed_README.md",
+   "bytes": 5164,
+   "sha256": "991d43a9e53febae142623b44eb004c614d35b39205aeb153aa14d5e9c727cbd",
+   "what": "kaggle output: adapter-mixed/README.md"
+  },
+  {
+   "file": "adapter-readonly_README.md",
+   "bytes": 5164,
+   "sha256": "991d43a9e53febae142623b44eb004c614d35b39205aeb153aa14d5e9c727cbd",
+   "what": "kaggle output: adapter-readonly/README.md"
+  },
+  {
+   "file": "kaggle-v8-console.log",
+   "bytes": 41209,
+   "sha256": "83f890ed13869ad30559c8bdbd4984400a607d38a73ac390df3e05bee3822801",
+   "what": "kaggle notebook v8 console log (Logs tab, Download Logs)"
+  }
+ ],
+ "not_pulled": [
+  {
+   "path": "adapter-mixed/adapter_model.safetensors",
+   "size": "7.1 MB",
+   "why": "Kaggle serves it as a file download; the browser cannot return binary downloads"
+  },
+  {
+   "path": "adapter-readonly/adapter_model.safetensors",
+   "size": "7.1 MB",
+   "why": "same"
+  },
+  {
+   "path": "adapter-readonly/adapter_config.json",
+   "size": "1.22 kB",
+   "why": "download click produced no retrievable link this session; mixed-arm config was pulled (same 1221 bytes)"
+  },
+  {
+   "path": "run-mixed.ipynb / run-readonly.ipynb",
+   "why": "'Download .ipynb' is a file download, not a viewable page"
+  }
+ ],
+ "local_rescore": {
+  "harness_check_baseline": {
+   "read": 0.973,
+   "spontaneous": 1.056,
+   "telephone": 1.046,
+   "all": 1.026
+  },
+  "mixed": {
+   "read": 0.417,
+   "spontaneous": 0.474,
+   "telephone": 0.55,
+   "all": 0.479
+  },
+  "mixed_cer": {
+   "read": 0.136,
+   "spontaneous": 0.19,
+   "telephone": 0.269,
+   "all": 0.194
+  },
+  "readonly": {
+   "read": 0.612,
+   "spontaneous": 0.823,
+   "telephone": 0.895,
+   "all": 0.777
+  },
+  "readonly_cer": {
+   "read": 0.213,
+   "spontaneous": 0.362,
+   "telephone": 0.466,
+   "all": 0.342
+  },
+  "matches_kaggle_results_json": true,
+  "matches_readme_table": false,
+  "readme_table": {
+   "mixed": {
+    "read": 0.419,
+    "spontaneous": 0.461,
+    "telephone": 0.549,
+    "all": 0.474
+   },
+   "readonly": {
+    "read": 0.619,
+    "spontaneous": 0.814,
+    "telephone": 0.893,
+    "all": 0.775
+   }
+  }
+ }
+}
