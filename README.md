@@ -46,8 +46,8 @@ not against this.
   telephone audio with packet loss, handsets and background noise.
 - The audio is a third-party mirror of IndicVoices, pinned at one revision
   (`d8298736399a168b6e2eea06087a22f5242aad5a`), not the gated upstream release.
-- The numbers below cannot be checked from this repository: the predictions, notebook,
-  adapter and run log behind them are not committed. See Limits.
+- The numbers below can be re-scored from this repository, but the notebook and adapter
+  behind them are not committed. See Limits.
 
 Nothing below is a claim about the state of the art. It is a measured delta on the frozen
 600 utterance set, and it answers one question: does fine-tuning lift this baseline at all,
@@ -131,9 +131,9 @@ Face, IndicConformer ships as a NeMo checkpoint or a 600M ONNX bundle, and Whisp
 already runs out of memory here (1.87 GB resident on a 2 GB box). It needs a token and a GPU,
 or a bigger machine. `eval/RESULTS.md` has the measurements.
 Built as a pipeline proof: the LoRA fine-tune, both ablation arms, and the merged int8
-ct2 artefacts, none of which are committed here. The rescoring harness for them is
-(`eval/rescore.py`), so the gap is missing files rather than missing method. See
-`finetune/README.md` and Limits below.
+ct2 artefacts. The predictions for both arms are committed here and re-scored by
+`eval/rescore.py`. The notebooks and adapter weights are still to come, so the gap is the
+training files, not the method. See `finetune/README.md` and Limits below.
 Not built yet: the comparison against IndicWhisper and IndicConformer, the Marathi error
 analysis, and a fine-tune at the full corpus size. The escalation curve is measured but flat
 on the baseline, which is expected: a model that is wrong nearly everywhere has no confident
