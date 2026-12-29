@@ -1,6 +1,9 @@
 # Model card: Marathi call-audio ASR (planned)
 
-Status: **not trained**. This card is written before training so the claims cannot drift after it.
+Status: **trained on 13.44 hours, results reported but not yet reproducible.** The adapter,
+notebook and prediction files are not published; `finetune/README.md` lists what must land and
+`eval/rescore.py` is the command that will check them. The card below was written before
+training so the claims could not drift after it, and it is updated here rather than rewritten.
 
 ## What it is meant to be
 

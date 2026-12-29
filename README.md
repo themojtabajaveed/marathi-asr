@@ -125,7 +125,9 @@ Face, IndicConformer ships as a NeMo checkpoint or a 600M ONNX bundle, and Whisp
 already runs out of memory here (1.87 GB resident on a 2 GB box). It needs a token and a GPU,
 or a bigger machine. `eval/RESULTS.md` has the measurements.
 Built as a pipeline proof: the LoRA fine-tune, both ablation arms, and the merged int8
-ct2 artefacts, none of which are committed here. See the section above and Limits below.
+ct2 artefacts, none of which are committed here. The rescoring harness for them is
+(`eval/rescore.py`), so the gap is missing files rather than missing method. See
+`finetune/README.md` and Limits below.
 Not built yet: the comparison against IndicWhisper and IndicConformer, the Marathi error
 analysis, and a fine-tune at the full corpus size. The escalation curve is measured but flat
 on the baseline, which is expected: a model that is wrong nearly everywhere has no confident
@@ -133,9 +135,10 @@ subset that is right. See `eval/RESULTS.md`.
 
 ## Limits
 
-- The fine-tune results are reported, not reproducible. No prediction file, notebook, adapter
-  or run log for either arm is committed. Verifying them needs both arms' prediction files and
-  the adapter's hash committed, then a rescore with the unchanged `eval/wer.py`.
+- The fine-tune results are reported, not reproducible yet. The rescoring harness is committed
+  (`eval/rescore.py`, verified against the baseline), and `finetune/README.md` states exactly
+  which artefacts are missing: both arms' prediction files, both notebooks, the adapter hashes
+  and the run log. When they land, two commands reproduce the table and nothing else changes.
 - Only the Whisper-small baseline can be rescored from what is committed, from
   `eval/preds/small.jsonl` and the frozen manifest.
 - Two of the fixes above describe code that is not in this repository: `eval/run_baseline.py`
