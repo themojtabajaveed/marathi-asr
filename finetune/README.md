@@ -1,7 +1,7 @@
 # Fine-tune artefacts: what must land here, and how it is rescored
 
-The fine-tune numbers in the top-level README are reported, not reproducible, because four
-artefacts live only on the machine that ran them. This directory is where they belong.
+The fine-tune numbers in the top-level README are re-scored from the prediction files committed
+here, with the notebooks and adapter weights still to come. This directory is where they belong.
 
 ## What is needed, exactly
 
